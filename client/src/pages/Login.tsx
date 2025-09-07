@@ -31,7 +31,9 @@ const Login = () => {
         toast.error(
           // @ts-ignore
           (err as AxiosError).response?.data?.message ||
-            (err as AxiosError).message === 'Network Error'
+            (err as AxiosError).response?.status === 500
+            ? 'Something went wrong'
+            : (err as AxiosError).message === 'Network Error'
             ? 'Could not connect to the server. Please check your internet connection.'
             : 'Something went wrong'
         );
@@ -53,7 +55,7 @@ const Login = () => {
           navigate('/student');
           break;
         default:
-          navigate('/');
+          navigate('/login');
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
